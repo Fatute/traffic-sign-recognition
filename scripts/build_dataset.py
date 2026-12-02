@@ -288,8 +288,22 @@ def main(argv=None):
         assert len(X[split]) == len(Y[split]), f"{split}: số ảnh {len(X[split])} khác số nhãn {len(Y[split])}"
         log(f"  {split:6s} {X[split].shape} {X[split].dtype} nhãn {Y[split].min()}..{Y[split].max()} "
             f"({len(np.unique(Y[split]))} lớp)")
+    # Tên lớp: ưu tiên khóa 'labels' nằm ngay trong pickle (cùng nguồn với nhãn), CSV chỉ để đối chiếu
+    pkl_names = {}
+    if "labels" in d and len(d["labels"]) == N_CLASSES:
+        pkl_names = {i: str(t) for i, t in enumerate(d["labels"])}
     del d
     names = load_names(a.labels)
+    if pkl_names:
+        if names:
+            diff = [i for i in range(N_CLASSES)
+                    if names.get(i, "").strip().lower() != pkl_names[i].strip().lower()]
+            if diff:
+                i = diff[0]
+                log(f"  Lưu ý: tên lớp trong CSV khác khóa 'labels' ở {len(diff)} lớp "
+                    f"(ví dụ lớp {i}: CSV='{names.get(i)}' | pickle='{pkl_names[i]}'). Dùng tên trong pickle.")
+        names = pkl_names
+        log(f"  Tên lớp lấy từ khóa 'labels' của pickle (lớp 14: {names.get(14)})")
 
     # --- 3. Kiểm tra nhãn ----------------------------------------------------------
     log("\n[3] Kiểm tra nhãn: xem figures/label_check_*.png")
