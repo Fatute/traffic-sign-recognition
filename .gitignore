@@ -1,0 +1,37 @@
+# Dữ liệu và model nặng: để trên Google Drive, không đưa lên GitHub
+data/raw/*
+data/processed/*
+data/vn_signs/*
+models/*
+results/figures/*
+results/failures/*
+video_van_dap/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/vn_signs/.gitkeep
+!models/.gitkeep
+!results/figures/.gitkeep
+!results/failures/.gitkeep
+!video_van_dap/.gitkeep
+
+# Định dạng nặng
+*.pickle
+*.pkl
+*.npz
+*.pth
+*.pt
+*.joblib
+*.zip
+
+# Python, Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Hệ điều hành, editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
